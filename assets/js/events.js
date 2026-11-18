@@ -45,13 +45,15 @@
     });
   }
 
-  // "2025-04-13" -> "April 2025" / "April 2025" / "2025 අප්‍රේල්"
+  // "2025-04-13" or "2025-04" -> "April 2025" / "April 2025" / "2025 අප්‍රේල්"
+  // "2024" (only the year is known) -> "2024"
   function monthYear(iso) {
     var p = iso.split('-');
+    if (p.length < 2) return p[0];
     if (lang() === 'si') return p[0] + ' ' + siMonths[parseInt(p[1], 10) - 1];
     try {
       return new Intl.DateTimeFormat(locales[lang()], { month: 'long', year: 'numeric' })
-        .format(new Date(iso + 'T12:00:00'));
+        .format(new Date(p[0] + '-' + p[1] + '-15T12:00:00'));
     } catch (e) {
       return iso;
     }

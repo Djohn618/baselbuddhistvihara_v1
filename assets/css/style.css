@@ -4287,6 +4287,169 @@ blockquote {
   color: var(--color-primary);
 }
 
+
+/* ==============================================
+   Founder page: life timeline, biography, farewell
+   ============================================== */
+
+.monk-life,
+.monk-bio,
+.monk-farewell {
+  max-width: 680px;
+  margin: var(--space-2xl) auto 0;
+}
+
+.monk-life__title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  text-align: center;
+  margin-bottom: var(--space-md);
+}
+
+/* key years on a thin gold line */
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: 1px solid var(--color-gold-border);
+}
+
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  align-items: baseline;
+  gap: var(--space-sm);
+  padding: 0 0 var(--space-sm) var(--space-md);
+  line-height: var(--lh-relaxed);
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+}
+
+.timeline__year {
+  font-family: var(--font-heading);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.timeline__text {
+  font-size: var(--fs-sm);
+  color: var(--color-text-dark);
+}
+
+.monk-bio__subtitle {
+  max-width: none;
+  margin: calc(var(--space-sm) * -1) 0 var(--space-md);
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.monk-bio__details {
+  border-top: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.monk-bio__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 52px;
+  list-style: none;
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-primary);
+}
+
+.monk-bio__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.monk-bio__toggle .lucide {
+  width: 18px;
+  height: 18px;
+  color: var(--color-secondary);
+  transition: transform 0.4s var(--ease-calm);
+}
+
+.monk-bio__details[open] .monk-bio__toggle .lucide {
+  transform: rotate(180deg);
+}
+
+.monk-bio__text {
+  padding: var(--space-sm) 0 var(--space-lg);
+}
+
+.monk-bio__text p {
+  max-width: none;
+  margin: 0 0 var(--space-md);
+  line-height: var(--lh-relaxed);
+  color: var(--color-text-muted);
+}
+
+.monk-bio__text h3 {
+  font-size: var(--fs-lg);
+  margin: var(--space-lg) 0 var(--space-xs);
+}
+
+/* the Pali verse at the start, centred and quiet */
+.monk-bio__text .monk-bio__verse {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--fs-md);
+  text-align: center;
+  color: var(--color-primary);
+}
+
+.monk-farewell__text {
+  max-width: 52ch;
+  margin: 0 auto var(--space-md);
+  text-align: center;
+  line-height: var(--lh-relaxed);
+  color: var(--color-text-muted);
+}
+
+.monk-farewell__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+@media (min-width: 640px) {
+  .monk-farewell__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.monk-farewell__more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin-top: var(--space-sm);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-secondary);
+}
+
+.monk-farewell__more .lucide {
+  width: 16px;
+  height: 16px;
+}
+
 /* --------------------------------------------------------------------------
    Phone type scale — one calm set of sizes for every page under 768px:
    page titles 28px, card titles 18px, body text 15px.
@@ -4309,7 +4472,8 @@ blockquote {
   .event__title,
   .notfound__title,
   .monk-detail__name,
-  .legal__part-title {
+  .legal__part-title,
+  .monk-life__title {
     font-size: 1.75rem;
   }
 

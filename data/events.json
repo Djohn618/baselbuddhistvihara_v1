@@ -6,7 +6,7 @@
     "   <name>-800.webp and <name>-1600.webp (camera data removed).",
     "2. Copy the example below into \"events\", fill it in, save.",
     "   id: folder name, e.g. 2025-sinhala-new-year (letters, numbers, dashes)",
-    "   date: YYYY-MM-DD (the album shows month + year in the reader's language)",
+    "   date: YYYY-MM-DD or YYYY-MM (shows month + year), or YYYY when only the year is known",
     "   title / text: one name and one or two sentences in de, en, si",
     "   cover: the photo name used on the album card",
     "   photos: photo names in the order they should appear",
@@ -18,5 +18,101 @@
     "  \"text\":  { \"de\": \"…\", \"en\": \"…\", \"si\": \"…\" },",
     "  \"cover\": \"photo-01\", \"photos\": [\"photo-01\", \"photo-02\"] }"
   ],
-  "events": []
+  "events": [
+    {
+      "id": "kathina-2025",
+      "date": "2025-10",
+      "title": {
+        "de": "Kathina 2025",
+        "en": "Kathina 2025",
+        "si": "කඨින පිංකම 2025"
+      },
+      "text": {
+        "de": "Gemeinsam haben wir den Mönchen die Kathina-Robe dargebracht: mit einer Prozession, der Robe in vielen Händen und Dana für die Sangha.",
+        "en": "Together we offered the Kathina robe to the monks: with a procession, the robe held by many hands and Dana for the Sangha.",
+        "si": "පෙරහැරකින්, බොහෝ දෙනාගේ අත්වලින් එක්ව දරාගත් චීවරයෙන් සහ සංඝයාට පිරිනැමූ දානයෙන් අපි එක්ව භික්ෂූන් වහන්සේලාට කඨින චීවරය පූජා කළෙමු."
+      },
+      "cover": "community-group-photo",
+      "photos": [
+        "decorated-shrine",
+        "robes-on-the-table",
+        "procession-sets-off",
+        "monk-leads-the-procession",
+        "procession-path",
+        "golden-umbrella",
+        "robe-across-the-hall",
+        "dhamma-talk",
+        "holding-the-robe",
+        "robe-in-many-hands",
+        "monks-at-the-table",
+        "dana-offering",
+        "kitchen-team",
+        "listening-together",
+        "monk-bowing",
+        "monks-in-a-circle",
+        "robe-ceremony",
+        "gift-to-the-monks",
+        "community-group-photo"
+      ]
+    },
+    {
+      "id": "founder-memorial-2025",
+      "date": "2025-09",
+      "title": {
+        "de": "Erste Gedenkfeier für unseren Gründer",
+        "en": "First memorial for our founder",
+        "si": "අපගේ නිර්මාතෘන් වහන්සේගේ පළමු අනුස්මරණ උත්සවය"
+      },
+      "text": {
+        "de": "Mönche und Gläubige kamen zusammen, um des Ehrw. Dr. Walpola Kalyanatissa Nayaka Thero zu gedenken, mit Worten, Blumen und Stille.",
+        "en": "Monks and devotees came together to remember the Most Ven. Dr. Walpola Kalyanatissa Nayaka Thero, with words, flowers and silence.",
+        "si": "අතිපූජ්‍ය ආචාර්ය වල්පොල කල්‍යාණතිස්ස නායක ස්වාමීන් වහන්සේ සිහිපත් කිරීමට භික්ෂූන් වහන්සේලා සහ සැදැහැවතුන් වචනයෙන්, මලින් සහ නිශ්ශබ්දතාවයෙන් එක්රැස් වූහ."
+      },
+      "cover": "monks-honour-the-founder",
+      "photos": [
+        "memorial-altar",
+        "founder-portrait-talk",
+        "memorial-hall",
+        "monks-honour-the-founder",
+        "monk-joined-hands",
+        "offering-at-the-portrait",
+        "monks-seated",
+        "bringing-flowers",
+        "offerings-at-the-altar",
+        "founder-portrait-flowers",
+        "offering-to-a-monk",
+        "monks-at-the-table"
+      ]
+    },
+    {
+      "id": "kathina-2024",
+      "date": "2024",
+      "title": {
+        "de": "Kathina 2024",
+        "en": "Kathina 2024",
+        "si": "කඨින පිංකම 2024"
+      },
+      "text": {
+        "de": "Die erste Kathina-Zeremonie nach der Eröffnung des Vihara: Mönche und Gemeinschaft kamen zusammen, um die Robe darzubringen.",
+        "en": "The first Kathina ceremony after the opening of the Vihara: monks and community came together to offer the robe.",
+        "si": "විහාරය විවෘත කිරීමෙන් පසු පැවති පළමු කඨින පිංකම: චීවරය පූජා කිරීමට භික්ෂූන් වහන්සේලා සහ ප්‍රජාව එක්රැස් වූහ."
+      },
+      "cover": "community-group-photo",
+      "photos": [
+        "community-group-photo",
+        "robes-carried-in",
+        "offering-to-the-monks",
+        "procession",
+        "monks-ritual",
+        "monks-together",
+        "kathina-robe",
+        "listening-together",
+        "robes-offered",
+        "offering-to-the-head-monk",
+        "monks-chanting",
+        "holding-the-robe",
+        "devotion"
+      ]
+    }
+  ]
 }

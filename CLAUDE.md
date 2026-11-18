@@ -67,13 +67,17 @@ baselbuddhistvihara/
 │       └── events/<id>/        # event album photos <name>-800.webp + <name>-1600.webp
 ├── data/
     ├── translations.json       # All text content in DE, EN, SI
-    ├── events.json             # Community event albums (empty until real photos come)
+    ├── events.json             # Community event albums (3 albums, see COMMUNITY ALBUMS)
 │   └── monks.json              # Monk cards (new monk = new object)
 └── source-files/               # NOT in git (.gitignore), local only, never delete
     ├── photos-raw/             # camera RAW originals (.CR2) + original phone pictures
+    ├── community-photos/       # all event photos as received (437, 2.7 GB): Kathina 2024
+    │                           # (Facebook copies), Kathina 2025 + first memorial (camera),
+    │                           # funeral, opening ceremony (too small, originals wanted)
     ├── photos-edited/          # graded full-size JPGs (PhotoCraft), named like the web
     │                           # files (e.g. buddha-altar.jpg)
-    └── documents/              # skbz-qr-bill.pdf (SKBZ's paper QR bill, source of donate/)
+    └── documents/              # skbz-qr-bill.pdf (source of donate/), donation.pdf,
+                                # founder-biography-si.txt / -de.txt (the Vihara's texts)
 
 Images: all photo grading, resizing and converting is done with PhotoCraft
 (photocraft-photo-grading skill), never Python/PIL. Web versions: WebP,
@@ -209,6 +213,11 @@ NAV (fixed):
                  Portrait on a white background: set "imageOnWhite": true in
                  monks.json (and --on-white on the page's portrait) so the white
                  is blended into the warm parchment (mix-blend-mode: multiply).
+                 Founder page extras: timeline (monkPages.kalyanatissa.life.*),
+                 full biography in a <details> toggle (bio.html, data-i18n-html;
+                 DE/SI from the Vihara's texts, EN translated), farewell row of
+                 4 photos (lightbox via gallery.js) + link to the memorial album.
+                 Funeral photos: only the gathering, never the body in the coffin.
                  Detail pages (monks/*.html): "Our monks" pill back to #monks,
                  centred round portrait in a gold ring (lotus if no photo),
                  role, name, memory line (monkPages.<slug>.memory), liyawela
@@ -274,6 +283,14 @@ data/events.json; texts: community.* keys):
 - event.html?id=<id>: "All events" pill, month + year, title, liyawela vine,
   one or two sentences, square photo grid (2/3/4 columns), lightbox with
   swipe (gallery.js picks up .album-photo), "photo removed? write to us" line.
+- Albums now (assets/images/events/<id>/, names describe the moment):
+    kathina-2025 (date 2025-10, 19 photos, cover community-group-photo)
+    founder-memorial-2025 (2025-09, 12, cover monks-honour-the-founder)
+    kathina-2024 ("2024": the Facebook copies carry no date, 13 photos)
+  Grade for event photos: image.autoContrast + portrait-clean (keeps the
+  saffron robes true; temple-clean would dull them). Skip food close-ups,
+  posed selfies and near-duplicates: one photo per moment, 12-20 per album.
+  date may be YYYY-MM-DD, YYYY-MM or YYYY (year only when unknown).
 - To add an event: photos with PhotoCraft into assets/images/events/<id>/ as
   <name>-800.webp + <name>-1600.webp, then one entry in data/events.json
   (id, date YYYY-MM-DD, title/text in de/en/si, cover, photos). No HTML
@@ -312,7 +329,8 @@ Committee:  Claudio Andrin Anneler, Nicola Caserio, Matheo Giampietro
 Head monk appointed on the proposal of the founder, Ven. Henegama Sobitha
             Thero and Ven. Welagedara Sumanajothi Thero
 Founder:    Most Ven. Dr. Walpola Kalyanatissa Nayaka Thero
-            (passed away June 12, 2024, Geneva International Buddhist Center)
+            (born September 18, 1954; passed away July 12, 2024 in Geneva, aged 70,
+            six days AFTER the Vihara's opening; cremation July 27, 2024)
 
 Bank account (SKBZ, used on donate.html — from the official QR bill):
   Holder:   Sri Kalyana Buddhistische Zentrum (SKBZ)   (spelled as on the bill)
@@ -340,7 +358,8 @@ When adding a placeholder:
 - Always add a comment: <!-- replace with real image: assets/images/FOLDER/filename.jpg -->
 - Real photos: object-fit: cover, real alt text
 
-Pending: community event photos (see COMMUNITY ALBUMS).
+Pending: opening-ceremony photos (July 2024): the copies we have are only
+~400 px; add an album when the originals arrive.
 
 Social profiles (footer, YouTube section, JSON-LD sameAs):
   Facebook: https://www.facebook.com/p/Basel-Buddhist-Vihara-61569741141373/
