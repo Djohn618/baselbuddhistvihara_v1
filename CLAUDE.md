@@ -67,13 +67,14 @@ baselbuddhistvihara/
 │       └── events/<id>/        # event album photos <name>-800.webp + <name>-1600.webp
 ├── data/
     ├── translations.json       # All text content in DE, EN, SI
-    ├── events.json             # Community event albums (3 albums, see COMMUNITY ALBUMS)
+    ├── events.json             # Community event albums (4 albums, see COMMUNITY ALBUMS)
 │   └── monks.json              # Monk cards (new monk = new object)
 └── source-files/               # NOT in git (.gitignore), local only, never delete
     ├── photos-raw/             # camera RAW originals (.CR2) + original phone pictures
-    ├── community-photos/       # all event photos as received (437, 2.7 GB): Kathina 2024
+    ├── community-photos/       # all event photos as received: Kathina 2024
     │                           # (Facebook copies), Kathina 2025 + first memorial (camera),
-    │                           # funeral, opening ceremony (too small, originals wanted)
+    │                           # funeral, opening ceremony (too small, originals wanted),
+    │                           # 2026_katinaya (41 phone copies, 28 Nov 2026)
     ├── photos-edited/          # graded full-size JPGs (PhotoCraft), named like the web
     │                           # files (e.g. buddha-altar.jpg)
     └── documents/              # skbz-qr-bill.pdf (source of donate/), donation.pdf,
@@ -284,6 +285,8 @@ data/events.json; texts: community.* keys):
   one or two sentences, square photo grid (2/3/4 columns), lightbox with
   swipe (gallery.js picks up .album-photo), "photo removed? write to us" line.
 - Albums now (assets/images/events/<id>/, names describe the moment):
+    kathina-2026 (date 2026-11, 17 photos, cover robe-in-many-hands; the
+      source copies are already 1600 px, so nothing is enlarged)
     kathina-2025 (date 2025-10, 19 photos, cover community-group-photo)
     founder-memorial-2025 (2025-09, 12, cover monks-honour-the-founder)
     kathina-2024 ("2024": the Facebook copies carry no date, 13 photos)

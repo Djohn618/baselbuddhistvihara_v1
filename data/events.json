@@ -20,6 +20,40 @@
   ],
   "events": [
     {
+      "id": "kathina-2026",
+      "date": "2026-11",
+      "title": {
+        "de": "Kathina 2026",
+        "en": "Kathina 2026",
+        "si": "කඨින පිංකම 2026"
+      },
+      "text": {
+        "de": "Mit jungen Trommlern und buddhistischen Fahnen zog die Prozession durch die Strasse. Danach haben wir den Mönchen gemeinsam die Kathina-Robe dargebracht.",
+        "en": "With young drummers and Buddhist flags, the procession moved through the street. Then, together, we offered the Kathina robe to the monks.",
+        "si": "කුඩා බෙර වාදකයින් සහ බෞද්ධ කොඩි සමඟ පෙරහැර වීදිය හරහා ගමන් කළේය. ඉන්පසු අපි එක්ව භික්ෂූන් වහන්සේලාට කඨින චීවරය පූජා කළෙමු."
+      },
+      "cover": "robe-in-many-hands",
+      "photos": [
+        "procession-with-drums",
+        "young-drummers",
+        "procession-over-autumn-leaves",
+        "monk-greets-the-children",
+        "procession-arrives",
+        "decorated-shrine",
+        "worship-in-the-hall",
+        "robe-in-many-hands",
+        "holding-the-robe",
+        "robe-offered-to-a-monk",
+        "monks-joined-hands",
+        "monks-together",
+        "offering-to-the-monks",
+        "golden-bowl-offering",
+        "flowers-for-a-monk",
+        "dana-offering",
+        "listening-together"
+      ]
+    },
+    {
       "id": "kathina-2025",
       "date": "2025-10",
       "title": {
