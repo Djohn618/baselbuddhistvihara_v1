@@ -59,6 +59,10 @@
       if (token !== renderToken) return; // the visitor already moved on
       if (img.naturalWidth && img.naturalHeight) {
         content.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+        // small photos are shown at their own size, never enlarged
+        content.style.width = img.naturalWidth < 800
+          ? 'min(90vw, ' + img.naturalWidth + 'px)'
+          : '';
       }
       content.replaceChildren(img);
       preloadNeighbours();

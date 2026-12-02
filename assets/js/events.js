@@ -89,8 +89,11 @@
     return t('community.photos').replace('{n}', n);
   }
 
+  // "original": true albums (old, small copies, e.g. the opening day) keep
+  // one file per photo at its own size: <name>.webp, never enlarged
   function photoPath(ev, name, size) {
-    return 'assets/images/events/' + ev.id + '/' + name + '-' + size + '.webp';
+    var suffix = ev.original ? '' : '-' + size;
+    return 'assets/images/events/' + ev.id + '/' + name + suffix + '.webp';
   }
 
   function albumCard(ev) {
@@ -211,6 +214,9 @@
     document.getElementById('event-text').textContent = pick(ev.text);
 
     renderVideo(ev, title);
+
+    // small original photos: smaller, landscape tiles, so nothing is blown up
+    grid.classList.toggle('event__photos--small', !!ev.original);
 
     grid.innerHTML = ev.photos.map(function (name, i) {
       var label = title + ' — ' + (i + 1) + ' / ' + ev.photos.length;
@@ -335,8 +341,14 @@
     .then(function (response) { return response.json(); })
     .then(function (data) {
       // newest first
+      // newest first. Dates are compared only as far as both are known, so
+      // a year-only date ("2024") keeps its place from events.json among
+      // the albums of that year (the sort is stable).
       events = (data.events || []).slice().sort(function (a, b) {
-        return a.date < b.date ? 1 : -1;
+        var n = Math.min(a.date.length, b.date.length);
+        var da = a.date.slice(0, n);
+        var db = b.date.slice(0, n);
+        return da === db ? 0 : (da < db ? 1 : -1);
       });
       render();
     })

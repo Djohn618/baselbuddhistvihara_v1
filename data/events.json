@@ -149,6 +149,28 @@
         "holding-the-robe",
         "devotion"
       ]
+    },
+    {
+      "id": "opening-2024",
+      "date": "2024-07-06",
+      "title": {
+        "de": "Eröffnung des Vihara",
+        "en": "Opening of the Vihara",
+        "si": "විහාරස්ථානය විවෘත කිරීම"
+      },
+      "text": {
+        "de": "Am 6. Juli 2024 öffnete das Basel Buddhist Vihara zum ersten Mal seine Türen. Mönche und rund dreissig Gäste feierten gemeinsam diesen Anfang.",
+        "en": "On 6 July 2024 the Basel Buddhist Vihara opened its doors for the first time. Monks and about thirty guests celebrated this beginning together.",
+        "si": "2024 ජූලි 6 වන දින බාසල් බෞද්ධ විහාරය ප්‍රථම වරට එහි දොරටු විවර කළේය. භික්ෂූන් වහන්සේලා සහ අමුත්තන් තිස් දෙනෙකු පමණ එක්ව මෙම ආරම්භය සැමරූහ."
+      },
+      "original": true,
+      "cover": "first-group-photo",
+      "photos": [
+        "shrine-on-the-first-day",
+        "monks-on-the-first-day",
+        "listening-together",
+        "first-group-photo"
+      ]
     }
   ]
 }

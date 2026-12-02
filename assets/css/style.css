@@ -3612,6 +3612,16 @@ blockquote {
   height: 18px;
 }
 
+/* Albums of small original photos ("original": true in events.json):
+   narrower grid and 4:3 tiles, so a 400 px photo is never stretched */
+.event__photos--small {
+  max-width: 920px;
+}
+
+.event__photos--small .album-photo {
+  aspect-ratio: 4 / 3;
+}
+
 .album-photo {
   aspect-ratio: 1;
   overflow: hidden;

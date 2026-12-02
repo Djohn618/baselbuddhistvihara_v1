@@ -292,6 +292,8 @@ data/events.json; texts: community.* keys):
     kathina-2025 (date 2025-10, 19 photos, cover community-group-photo)
     founder-memorial-2025 (2025-09, 12, cover monks-honour-the-founder)
     kathina-2024 ("2024": the Facebook copies carry no date, 13 photos)
+    opening-2024 (2024-07-06, 4 photos, cover first-group-photo; only small
+      ~400 px copies exist, kept at their own size: "original": true)
   Grade for event photos: image.autoContrast + portrait-clean (keeps the
   saffron robes true; temple-clean would dull them). Skip food close-ups,
   posed selfies and near-duplicates: one photo per moment, 12-20 per album.
@@ -304,6 +306,12 @@ data/events.json; texts: community.* keys):
   <name>-800.webp + <name>-1600.webp, then one entry in data/events.json
   (id, date YYYY-MM-DD, title/text in de/en/si, cover, photos). No HTML
   editing. Pick 15–30 good photos per event.
+- Small old photos ("original": true in events.json): one file per photo,
+  <name>.webp at its own size (PhotoCraft, quality 95, no resize, no grade),
+  never enlarged: smaller 4:3 tiles (.event__photos--small) and the
+  lightbox shows any photo under 800 px at its own width.
+- Sorting: newest first; a year-only date keeps its events.json position
+  among the albums of that year.
 - Optional album video ("video": { file, poster } in events.json): shown
   before the photos, muted with a "sound on" pill (community.video.*),
   preload none, plays only while on screen, no autoplay with reduced
@@ -373,8 +381,9 @@ When adding a placeholder:
 - Always add a comment: <!-- replace with real image: assets/images/FOLDER/filename.jpg -->
 - Real photos: object-fit: cover, real alt text
 
-Pending: opening-ceremony photos (July 2024): the copies we have are only
-~400 px; add an album when the originals arrive.
+Opening-ceremony photos (July 2024): only ~400 px copies exist; they are
+online as the opening-2024 album at their own size. If the originals ever
+arrive, replace them (and drop "original": true).
 
 Social profiles (footer, YouTube section, JSON-LD sameAs):
   Facebook: https://www.facebook.com/p/Basel-Buddhist-Vihara-61569741141373/
