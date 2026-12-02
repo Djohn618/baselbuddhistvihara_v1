@@ -3563,6 +3563,27 @@ blockquote {
   background: var(--ph-1);
 }
 
+/* Fullscreen: the clip is only 540 x 960, so it is never blown up.
+   It stays at its own size in the middle with black around it, and only
+   shrinks when the screen is smaller (scale-down). */
+.event__video-player:fullscreen {
+  object-fit: scale-down;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #000;
+}
+
+.event__video-player:-webkit-full-screen {
+  object-fit: scale-down;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #000;
+}
+
 .event__sound {
   display: inline-flex;
   align-items: center;
