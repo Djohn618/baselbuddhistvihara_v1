@@ -285,8 +285,10 @@ data/events.json; texts: community.* keys):
   one or two sentences, square photo grid (2/3/4 columns), lightbox with
   swipe (gallery.js picks up .album-photo), "photo removed? write to us" line.
 - Albums now (assets/images/events/<id>/, names describe the moment):
-    kathina-2026 (date 2026-11, 17 photos, cover robe-under-the-canopy; the
-      source copies are already 1600 px, so nothing is enlarged)
+    kathina-2026 (date 2026-11, 16 photos, cover blessings-for-the-children,
+      decorated-shrine last on the owner's wish; the source copies are
+      already 1600 px, so nothing is enlarged. Video: 1:37-4:07 of
+      IMG_2431.mov as assets/videos/kathina-2026-procession.mp4)
     kathina-2025 (date 2025-10, 19 photos, cover community-group-photo)
     founder-memorial-2025 (2025-09, 12, cover monks-honour-the-founder)
     kathina-2024 ("2024": the Facebook copies carry no date, 13 photos)
@@ -298,6 +300,12 @@ data/events.json; texts: community.* keys):
   <name>-800.webp + <name>-1600.webp, then one entry in data/events.json
   (id, date YYYY-MM-DD, title/text in de/en/si, cover, photos). No HTML
   editing. Pick 15–30 good photos per event.
+- Optional album video ("video": { file, poster } in events.json): shown
+  before the photos, muted with a "sound on" pill (community.video.*),
+  preload none, plays only while on screen, no autoplay with reduced
+  motion or save-data. Encode with ffmpeg: 720 px wide, 30 fps, H.264
+  CRF ~27, AAC 96k, +faststart, no metadata, 2-3 min max (~20 MB).
+  Poster: one frame, made a WebP with PhotoCraft (<poster>-800.webp).
 - People in photos (revDSG): prefer group and atmosphere shots, no close-ups
   of children without their parents' OK, remove any photo on request.
 

@@ -174,6 +174,7 @@
       document.getElementById('event-date').textContent = '';
       document.getElementById('event-text').textContent = '';
       grid.innerHTML = '';
+      renderVideo(null);
       return;
     }
 
@@ -183,12 +184,96 @@
     document.getElementById('event-title').textContent = title;
     document.getElementById('event-text').textContent = pick(ev.text);
 
+    renderVideo(ev, title);
+
     grid.innerHTML = ev.photos.map(function (name, i) {
       var label = title + ' — ' + (i + 1) + ' / ' + ev.photos.length;
       return '<button type="button" class="album-photo" data-full="' + photoPath(ev, name, 1600) + '" aria-label="' + escapeHtml(label) + '">' +
                '<img src="' + photoPath(ev, name, 800) + '" alt="" loading="lazy" width="800" height="800">' +
              '</button>';
     }).join('');
+  }
+
+  // ---- event page: an optional short video before the photos.
+  // Muted at first (browsers only autoplay muted video) with a clear
+  // "sound on" button. It loads nothing until it is on screen, plays
+  // only while visible, and never starts by itself for visitors who
+  // prefer less motion or save data.
+  var videoObserver = null;
+
+  function calmVisitor() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var saveData = navigator.connection && navigator.connection.saveData;
+    return reduce || saveData;
+  }
+
+  function soundLabel(video) {
+    return t(video.muted ? 'community.video.soundOn' : 'community.video.soundOff');
+  }
+
+  function renderVideo(ev, title) {
+    var box = document.getElementById('event-video');
+    if (!box) return;
+    var old = box.querySelector('video');
+    if (old && ev && ev.video && old.getAttribute('data-src') === ev.video.file) {
+      // language switch: keep the playing video, only update the labels
+      old.setAttribute('aria-label', title + ' — ' + t('community.video.label'));
+      box.querySelector('.event__sound-text').textContent = soundLabel(old);
+      return;
+    }
+    if (videoObserver) { videoObserver.disconnect(); videoObserver = null; }
+    box.innerHTML = '';
+    box.hidden = !(ev && ev.video);
+    if (box.hidden) return;
+
+    box.innerHTML = '' +
+      '<video class="event__video-player" data-src="' + escapeHtml(ev.video.file) + '" ' +
+        'poster="' + photoPath(ev, ev.video.poster, 800) + '" ' +
+        'muted playsinline loop controls preload="none" width="720" height="1280" ' +
+        'aria-label="' + escapeHtml(title + ' — ' + t('community.video.label')) + '">' +
+        '<source src="' + escapeHtml(ev.video.file) + '" type="video/mp4">' +
+      '</video>' +
+      '<button type="button" class="event__sound">' +
+        '<i data-lucide="volume-x" aria-hidden="true"></i>' +
+        '<span class="event__sound-text"></span>' +
+      '</button>';
+
+    var video = box.querySelector('video');
+    var btn = box.querySelector('.event__sound');
+    video.muted = true; // the attribute alone is not enough in every browser
+    btn.querySelector('.event__sound-text').textContent = soundLabel(video);
+
+    function syncButton() {
+      btn.querySelector('.event__sound-text').textContent = soundLabel(video);
+      btn.setAttribute('aria-pressed', String(!video.muted));
+      var icon = btn.querySelector('svg, i');
+      if (icon) {
+        var i = document.createElement('i');
+        i.setAttribute('data-lucide', video.muted ? 'volume-x' : 'volume-2');
+        i.setAttribute('aria-hidden', 'true');
+        icon.replaceWith(i);
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', function () {
+      video.muted = !video.muted;
+      if (!video.muted && video.paused) video.play().catch(function () {});
+    });
+    video.addEventListener('volumechange', syncButton);
+    if (window.lucide) window.lucide.createIcons();
+
+    if (calmVisitor() || !('IntersectionObserver' in window)) return;
+    videoObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          video.play().catch(function () {});
+        } else if (!video.paused) {
+          video.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+    videoObserver.observe(video);
   }
 
   function render() {

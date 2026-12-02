@@ -32,25 +32,28 @@
         "en": "With young drummers and Buddhist flags, the procession moved through the street. Then, together, we offered the Kathina robe to the monks.",
         "si": "කුඩා බෙර වාදකයින් සහ බෞද්ධ කොඩි සමඟ පෙරහැර වීදිය හරහා ගමන් කළේය. ඉන්පසු අපි එක්ව භික්ෂූන් වහන්සේලාට කඨින චීවරය පූජා කළෙමු."
       },
-      "cover": "robe-under-the-canopy",
+      "cover": "blessings-for-the-children",
+      "video": {
+        "file": "assets/videos/kathina-2026-procession.mp4",
+        "poster": "procession-video"
+      },
       "photos": [
         "drummers-and-buddha-statue",
         "young-drummers-with-flags",
         "procession-through-the-flags",
         "robe-carried-in-procession",
         "monk-greets-the-children",
-        "decorated-shrine",
         "worship-in-the-hall",
         "robe-under-the-canopy",
         "holding-the-robe",
         "robe-handed-to-the-monks",
-        "monks-at-the-table",
         "monks-together",
+        "monks-at-the-table",
+        "listening-in-silence",
         "offering-to-the-monks",
         "flowers-for-a-monk",
-        "dana-offering",
         "blessings-for-the-children",
-        "listening-in-silence"
+        "decorated-shrine"
       ]
     },
     {

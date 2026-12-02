@@ -207,6 +207,11 @@
       "removalLink": "Schreiben Sie uns",
       "soon": "Bald verfügbar",
       "soonText": "Fotos folgen bald",
+      "video": {
+        "label": "Video von der Prozession",
+        "soundOn": "Ton einschalten",
+        "soundOff": "Ton ausschalten"
+      },
       "preview": {
         "newYear": "Singhalesisches und tamilisches Neujahr",
         "vesak": "Vesak",
@@ -548,6 +553,11 @@
       "removalLink": "Write to us",
       "soon": "Coming soon",
       "soonText": "Photos coming soon",
+      "video": {
+        "label": "Video of the procession",
+        "soundOn": "Turn sound on",
+        "soundOff": "Turn sound off"
+      },
       "preview": {
         "newYear": "Sinhala and Tamil New Year",
         "vesak": "Vesak",
@@ -889,6 +899,11 @@
       "removalLink": "අපට ලියන්න",
       "soon": "ඉක්මනින්",
       "soonText": "ඡායාරූප ඉක්මනින්",
+      "video": {
+        "label": "පෙරහැරේ වීඩියෝව",
+        "soundOn": "ශබ්දය සක්‍රිය කරන්න",
+        "soundOff": "ශබ්දය නිවා දමන්න"
+      },
       "preview": {
         "newYear": "සිංහල හා දෙමළ අලුත් අවුරුද්ද",
         "vesak": "වෙසක්",
