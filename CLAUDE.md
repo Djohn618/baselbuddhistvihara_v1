@@ -291,7 +291,8 @@ data/events.json; texts: community.* keys):
       IMG_2431.mov as assets/videos/kathina-2026-procession.mp4)
     kathina-2025 (date 2025-10, 19 photos, cover community-group-photo)
     founder-memorial-2025 (2025-09, 12, cover monks-honour-the-founder)
-    kathina-2024 ("2024": the Facebook copies carry no date, 13 photos)
+    kathina-2024 ("2024": the Facebook copies carry no date, 17 photos,
+      chosen by the owner, incl. the Dana meal)
     opening-2024 (2024-07-06, 4 photos, cover first-group-photo; only small
       ~400 px copies exist, kept at their own size: "original": true)
   Grade for event photos: image.autoContrast + portrait-clean (keeps the
