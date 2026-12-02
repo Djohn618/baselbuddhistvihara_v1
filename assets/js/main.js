@@ -565,43 +565,49 @@
       render();
     }
 
+    // Switching tabs happens in two calm steps, so old and new cards never
+    // share the row (that pushed the new cards aside and made them jump):
+    // 1. the current cards fade out, 2. they leave, the new cards take their
+    //    place (position and centring already set) and fade in.
     function applyFilter(type, skipAnimation) {
       window.clearTimeout(filterTimer);
 
-      allCards.forEach(function (card) {
-        var matches = card.getAttribute('data-type') === type;
-        if (matches) {
-          card.classList.remove('program-card--removed');
-          if (!skipAnimation) void card.offsetWidth; // force reflow so the fade-in transition runs
-          card.classList.remove('program-card--hidden');
-        } else {
-          card.classList.add('program-card--hidden');
-          if (skipAnimation) card.classList.add('program-card--removed');
-        }
+      var incoming = allCards.filter(function (card) {
+        return card.getAttribute('data-type') === type;
       });
 
-      function finish() {
-        visibleCards = allCards.filter(function (card) {
-          return card.getAttribute('data-type') === type;
+      function swapIn() {
+        allCards.forEach(function (card) {
+          if (incoming.indexOf(card) === -1) {
+            card.classList.add('program-card--hidden', 'program-card--removed');
+          } else {
+            card.classList.add('program-card--hidden');
+            card.classList.remove('program-card--removed');
+          }
         });
+
+        visibleCards = incoming;
         currentIndex = 0;
         buildDots();
-        track.style.transform = 'translateX(0px)';
         render();
+
+        if (skipAnimation) {
+          incoming.forEach(function (card) { card.classList.remove('program-card--hidden'); });
+          return;
+        }
+        void track.offsetWidth; // apply the new layout first, so only the fade-in animates
+        incoming.forEach(function (card) { card.classList.remove('program-card--hidden'); });
       }
 
       if (skipAnimation) {
-        finish();
-      } else {
-        filterTimer = window.setTimeout(function () {
-          allCards.forEach(function (card) {
-            if (card.classList.contains('program-card--hidden')) {
-              card.classList.add('program-card--removed');
-            }
-          });
-          finish();
-        }, CARD_FADE_MS);
+        swapIn();
+        return;
       }
+
+      allCards.forEach(function (card) {
+        if (incoming.indexOf(card) === -1) card.classList.add('program-card--hidden');
+      });
+      filterTimer = window.setTimeout(swapIn, CARD_FADE_MS);
     }
 
     function initTabs() {
