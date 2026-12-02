@@ -264,6 +264,19 @@
     if (window.lucide) window.lucide.createIcons();
 
     if (calmVisitor() || !('IntersectionObserver' in window)) return;
+
+    // the page and its photos come first: the video only starts
+    // streaming after everything else has finished loading
+    if (document.readyState === 'complete') {
+      watchVideo(video);
+    } else {
+      window.addEventListener('load', function () { watchVideo(video); }, { once: true });
+    }
+  }
+
+  function watchVideo(video) {
+    if (!video.isConnected) return;
+    if (videoObserver) videoObserver.disconnect();
     videoObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {

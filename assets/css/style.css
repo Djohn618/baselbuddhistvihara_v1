@@ -3468,6 +3468,10 @@ blockquote {
   transition: color var(--transition-base), border-color var(--transition-base);
 }
 
+.community__back {
+  margin-bottom: var(--space-lg);
+}
+
 .event__back:hover {
   color: var(--color-primary);
   border-color: var(--color-secondary);

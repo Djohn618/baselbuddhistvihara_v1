@@ -285,7 +285,7 @@ data/events.json; texts: community.* keys):
   one or two sentences, square photo grid (2/3/4 columns), lightbox with
   swipe (gallery.js picks up .album-photo), "photo removed? write to us" line.
 - Albums now (assets/images/events/<id>/, names describe the moment):
-    kathina-2026 (date 2026-11, 16 photos, cover blessings-for-the-children,
+    kathina-2026 (date 2026-11, 15 photos, cover blessings-for-the-children,
       decorated-shrine last on the owner's wish; the source copies are
       already 1600 px, so nothing is enlarged. Video: 1:37-4:07 of
       IMG_2431.mov as assets/videos/kathina-2026-procession.mp4)

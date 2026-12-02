@@ -375,7 +375,12 @@
           // imageOnWhite: the portrait was taken on a white background (see style.css)
           '<div class="monk-card__image-wrap' + (monk.imageOnWhite ? ' monk-card__image-wrap--on-white' : '') + '">' +
             (monk.image
-              ? '<img src="' + monk.image + '" alt="' + name + '" onerror="this.style.display=\'none\'" loading="lazy">'
+              ? '<img src="' + monk.image + '"' +
+                  // a -400 portrait has a sharper -800 twin for retina screens
+                  (/-400\.webp$/.test(monk.image)
+                    ? ' srcset="' + monk.image + ' 400w, ' + monk.image.replace(/-400\.webp$/, '-800.webp') + ' 800w" sizes="(min-width: 768px) 380px, 96px"'
+                    : '') +
+                  ' alt="' + name + '" onerror="this.style.display=\'none\'" loading="lazy">'
               : lotusIcon) +
             (isPassed ? '<span class="monk-card__badge">' + lampIcon + memoryText[lang] + '</span>' : '') +
           '</div>' +
