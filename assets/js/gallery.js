@@ -17,31 +17,56 @@
   var nextBtn = document.getElementById('lightbox-next');
 
   var currentIndex = 0;
+  var renderToken = 0;
+
+  // Load a photo off screen first; the callback runs once it can be drawn
+  function whenReady(img, done) {
+    if (img.decode) {
+      img.decode().then(done, done);
+    } else if (img.complete) {
+      done();
+    } else {
+      img.addEventListener('load', done);
+      img.addEventListener('error', done);
+    }
+  }
+
+  // Warm up the photos next to the current one, so switching is instant
+  function preloadNeighbours() {
+    [-1, 1].forEach(function (step) {
+      var item = items[(currentIndex + step + items.length) % items.length];
+      var full = item && item.getAttribute('data-full');
+      if (full) new Image().src = full;
+    });
+  }
 
   function render(index) {
     currentIndex = (index + items.length) % items.length;
     var item = items[currentIndex];
-
-    // show the large version, uncropped, in its own shape
-    var full = item.getAttribute('data-full');
-    content.innerHTML = '';
-    if (full) {
-      var img = document.createElement('img');
-      img.src = full;
-      img.alt = item.getAttribute('aria-label') || '';
-      content.appendChild(img);
-      content.style.aspectRatio = '3 / 2';
-      // portrait phone photos keep their own shape
-      img.addEventListener('load', function () {
-        if (img.naturalWidth && img.naturalHeight) {
-          content.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
-        }
-      });
-    }
+    var token = ++renderToken;
     counter.textContent = (currentIndex + 1) + ' / ' + items.length;
+
+    // show the large version, uncropped, in its own shape. The previous
+    // photo stays until the new one is fully loaded; then photo and frame
+    // shape change together (otherwise a portrait photo first flashed up
+    // in a landscape frame and then jumped).
+    var full = item.getAttribute('data-full');
+    if (!full) { content.innerHTML = ''; return; }
+    var img = new Image();
+    img.alt = item.getAttribute('aria-label') || '';
+    img.src = full;
+    whenReady(img, function () {
+      if (token !== renderToken) return; // the visitor already moved on
+      if (img.naturalWidth && img.naturalHeight) {
+        content.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+      }
+      content.replaceChildren(img);
+      preloadNeighbours();
+    });
   }
 
   function open(index) {
+    content.innerHTML = ''; // never show the photo from the last visit
     render(index);
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
