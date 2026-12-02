@@ -285,7 +285,7 @@ data/events.json; texts: community.* keys):
   one or two sentences, square photo grid (2/3/4 columns), lightbox with
   swipe (gallery.js picks up .album-photo), "photo removed? write to us" line.
 - Albums now (assets/images/events/<id>/, names describe the moment):
-    kathina-2026 (date 2026-11, 17 photos, cover robe-in-many-hands; the
+    kathina-2026 (date 2026-11, 17 photos, cover robe-under-the-canopy; the
       source copies are already 1600 px, so nothing is enlarged)
     kathina-2025 (date 2025-10, 19 photos, cover community-group-photo)
     founder-memorial-2025 (2025-09, 12, cover monks-honour-the-founder)
