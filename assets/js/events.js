@@ -23,6 +23,32 @@
   var events = null;
   var activeYear = 'all';
 
+  // ---- back buttons (album page and community page)
+  // Coming from another page of this site, the button simply goes back:
+  // to the same spot on that page (home page albums, founder page, the
+  // community list ...) and reads "Back". Opened from a shared link,
+  // there is nowhere to go back to, so it keeps its normal target and text.
+  (function initBackLink() {
+    var link = document.querySelector('.event__back');
+    if (!link || !document.referrer || window.history.length < 2) return;
+    var from;
+    try { from = new URL(document.referrer); } catch (e) { return; }
+    if (from.origin !== window.location.origin || from.href === window.location.href) return;
+
+    var label = link.querySelector('[data-i18n]');
+    if (label) {
+      label.setAttribute('data-i18n', 'community.goBack');
+      if (window.i18n && window.i18n.t('community.goBack') !== 'community.goBack') {
+        label.textContent = window.i18n.t('community.goBack');
+      }
+    }
+    link.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return; // new tab: normal link
+      e.preventDefault();
+      window.history.back();
+    });
+  })();
+
   var locales = { de: 'de-CH', en: 'en-US', si: 'si-LK' };
   var siMonths = ['ජනවාරි', 'පෙබරවාරි', 'මාර්තු', 'අප්‍රේල්', 'මැයි', 'ජූනි',
     'ජූලි', 'අගෝස්තු', 'සැප්තැම්බර්', 'ඔක්තෝබර්', 'නොවැම්බර්', 'දෙසැම්බර්'];

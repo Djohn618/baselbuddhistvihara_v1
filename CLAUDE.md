@@ -296,6 +296,10 @@ data/events.json; texts: community.* keys):
   saffron robes true; temple-clean would dull them). Skip food close-ups,
   posed selfies and near-duplicates: one photo per moment, 12-20 per album.
   date may be YYYY-MM-DD, YYYY-MM or YYYY (year only when unknown).
+- Back pills (event.html "All events", community.html "Home"): when the
+  visitor came from another page of the site they go history.back() (same
+  scroll spot) and read community.goBack; from a shared link they keep
+  their normal target and text (events.js initBackLink).
 - To add an event: photos with PhotoCraft into assets/images/events/<id>/ as
   <name>-800.webp + <name>-1600.webp, then one entry in data/events.json
   (id, date YYYY-MM-DD, title/text in de/en/si, cover, photos). No HTML
